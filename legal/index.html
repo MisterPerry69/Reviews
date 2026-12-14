@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rank★d · Dai un voto a tutto quello che guardi e giochi</title>
+<meta name="description" content="rank★d: recensioni di film, serie, videogiochi e fumetti da condividere con gli amici.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e0a050' d='M11.63 18.43L8.55 23.35L1.97 18.62L5.72 14.18L5.54 13.57L0 12.15L2.46 4.46L7.94 6.8L8.43 6.37L7.94 0.58L16.06 0.58L15.57 6.37L16.06 6.8L21.6 4.52L24 12.22L18.34 13.57L18.09 14.18L21.91 18.62L15.26 23.42L12.37 18.43Z'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family:"Clash"; src:url("assets/ClashDisplay-Variable.woff2") format("woff2"); font-weight:200 700; }
+  :root { --base:#141413; --text:#ececea; --muted:#8e8e8a; --line:#2a2a28;
+          --all:#e0a050; --film:#e0481a; --serie:#1f5fc8; --game:#1f9148; --comic:#7a2fd0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--base); color:var(--text); font:17px/1.55 system-ui, -apple-system, sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  h1, h2, h3 { font-family:"Clash", system-ui, sans-serif; font-weight:700; letter-spacing:-0.01em; word-spacing:0.08em; margin:0; }
+
+  header { padding:28px 0; }
+  header img { height:30px; display:block; }
+
+  .hero { display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center; padding:56px 0 96px; }
+  .hero h1 { font-size:clamp(42px, 6vw, 76px); line-height:0.98; }
+  .hero h1 em { font-style:normal; color:var(--all); }
+  .hero p { color:var(--muted); font-size:19px; max-width:30em; margin:24px 0 32px; }
+  .cta { display:inline-block; background:var(--all); color:#141413; font-weight:650; text-decoration:none; padding:14px 22px; border-radius:12px; }
+  .note { display:block; color:var(--muted); font-size:14px; margin-top:12px; }
+
+  /* finto telefono con una scheda recensione */
+  .phone { justify-self:center; width:290px; aspect-ratio:9/18.5; border:10px solid #232321; border-radius:42px; background:#1c1c1a; padding:22px 16px; display:flex; flex-direction:column; gap:12px; transform:rotate(3deg); }
+  .card { border-radius:16px; padding:14px; display:grid; grid-template-columns:52px 1fr; gap:12px; align-items:center; }
+  .poster { width:52px; height:74px; border-radius:8px; }
+  .card h3 { font-size:16px; color:#141413; }
+  .card small { color:#141413; opacity:0.6; font-size:12px; display:block; margin-bottom:4px; }
+  .stars { display:flex; gap:2px; }
+  .stars svg { width:15px; height:15px; }
+  .c-film { background:#fbe6d6; } .c-film .poster { background:var(--film); } .c-film svg { fill:var(--film); }
+  .c-serie { background:#e2edfa; } .c-serie .poster { background:var(--serie); } .c-serie svg { fill:var(--serie); }
+  .c-game { background:#e2f3de; } .c-game .poster { background:var(--game); } .c-game svg { fill:var(--game); }
+  .c-comic { background:#f1e6fb; } .c-comic .poster { background:var(--comic); } .c-comic svg { fill:var(--comic); }
+  .stars .off { opacity:0.2; }
+
+  .features { border-top:1px solid var(--line); padding:72px 0; display:grid; grid-template-columns:repeat(3, 1fr); gap:40px 48px; }
+  .features h2 { font-size:22px; margin-bottom:8px; }
+  .features h2::before { content:""; display:block; width:28px; height:4px; border-radius:2px; margin-bottom:16px; background:var(--c); }
+  .features p { color:var(--muted); margin:0; }
+
+  footer { border-top:1px solid var(--line); padding:28px 0 48px; color:var(--muted); font-size:14px; display:flex; gap:24px; flex-wrap:wrap; }
+  footer a { color:var(--muted); }
+  footer span { margin-right:auto; }
+
+  @media (max-width:760px) {
+    .hero { grid-template-columns:1fr; padding:24px 0 64px; }
+    .phone { width:250px; transform:none; }
+    .features { grid-template-columns:1fr; padding:56px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="assets/rankd.svg" alt="rank★d"></header>
+
+  <section class="hero">
+    <div>
+      <h1>Dai un voto a tutto quello che <em>guardi</em> e <em>giochi</em>.</h1>
+      <p>Film, serie, videogiochi e fumetti in un posto solo. Scrivi cosa ne pensi, segui quello che hai in corso e scopri cosa stanno guardando i tuoi amici.</p>
+      <a class="cta" href="#funzioni">Scopri rank★d</a>
+      <span class="note">Per Android. Per ora solo su invito.</span>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="card c-film"><div class="poster"></div><div><small>Film</small><h3>Una notte a Roma</h3><div class="stars" data-n="5"></div></div></div>
+      <div class="card c-serie"><div class="poster"></div><div><small>Serie · S2 E6</small><h3>Il faro</h3><div class="stars" data-n="4"></div></div></div>
+      <div class="card c-game"><div class="poster"></div><div><small>Videogioco</small><h3>Isola di vetro</h3><div class="stars" data-n="4"></div></div></div>
+      <div class="card c-comic"><div class="poster"></div><div><small>Fumetto · vol. 3</small><h3>Ultima fermata</h3><div class="stars" data-n="3"></div></div></div>
+    </div>
+  </section>
+
+  <section class="features" id="funzioni">
+    <div style="--c:var(--film)"><h2>Recensioni a stelle</h2><p>Un voto da 1 a 5 e due righe, o una recensione intera. Tutto ordinato per categoria e per data.</p></div>
+    <div style="--c:var(--serie)"><h2>In corso</h2><p>Tieni il segno della stagione, dell'episodio o del volume a cui sei arrivato.</p></div>
+    <div style="--c:var(--game)"><h2>Wishlist</h2><p>Salva quello che vuoi vedere o giocare. Resta privata, la vedi solo tu.</p></div>
+    <div style="--c:var(--comic)"><h2>Amici</h2><p>Aggiungi gli amici e guarda i loro voti e cosa stanno seguendo.</p></div>
+    <div style="--c:var(--all)"><h2>Condividi</h2><p>Trasforma un voto o una recensione in un'immagine pronta da mandare.</p></div>
+    <div style="--c:#8e8e8a"><h2>Da Letterboxd</h2><p>Importa in un colpo i film che hai già votato su Letterboxd.</p></div>
+  </section>
+
+  <footer>
+    <span>© 2026 rank★d</span>
+    <a href="privacy.html">Privacy</a>
+    <a href="termini.html">Termini di servizio</a>
+  </footer>
+</div>
+
+<script>
+  const STAR = "M11.63 18.43L8.55 23.35L1.97 18.62L5.72 14.18L5.54 13.57L0 12.15L2.46 4.46L7.94 6.8L8.43 6.37L7.94 0.58L16.06 0.58L15.57 6.37L16.06 6.8L21.6 4.52L24 12.22L18.34 13.57L18.09 14.18L21.91 18.62L15.26 23.42L12.37 18.43Z";
+  document.querySelectorAll(".stars").forEach(el => {
+    const n = +el.dataset.n;
+    el.innerHTML = [1,2,3,4,5].map(i => `<svg viewBox="0 0 24 24"${i > n ? ' class="off"' : ""}><path d="${STAR}"/></svg>`).join("");
+  });
+</script>
+</body>
+</html>
