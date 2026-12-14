@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141413">
+<title>rank★d · Sei dentro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e0a050' d='M11.63 18.43L8.55 23.35L1.97 18.62L5.72 14.18L5.54 13.57L0 12.15L2.46 4.46L7.94 6.8L8.43 6.37L7.94 0.58L16.06 0.58L15.57 6.37L16.06 6.8L21.6 4.52L24 12.22L18.34 13.57L18.09 14.18L21.91 18.62L15.26 23.42L12.37 18.43Z'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family:"Clash"; src:url("assets/ClashDisplay-Variable.woff2") format("woff2"); font-weight:200 700; }
+  :root { --base:#141413; --text:#ececea; --muted:#8e8e8a; --all:#e0a050;
+          --film:#e0481a; --serie:#1f5fc8; --game:#1f9148; --comic:#7a2fd0; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { height:100%; overflow:hidden; overscroll-behavior:none; }
+  body { background:var(--base); color:var(--text); font:16px/1.5 system-ui, -apple-system, sans-serif;
+         display:grid; place-items:center; padding:24px; text-align:center; }
+
+  /* stelle di sfondo nei colori delle categorie */
+  .bg { position:fixed; inset:0; pointer-events:none; }
+  .bg svg { position:absolute; width:var(--s); height:var(--s); fill:var(--c); opacity:0.16;
+            left:var(--x); top:var(--y); animation:spin var(--d) linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  main { position:relative; display:flex; flex-direction:column; align-items:center; gap:28px; max-width:340px; }
+  .kicker { color:var(--muted); font-size:14px; letter-spacing:0.02em; }
+  .logo { width:min(72vw, 280px); }
+  h1 { font-family:"Clash", system-ui, sans-serif; font-weight:700; font-size:clamp(26px, 7.5vw, 34px);
+       line-height:1.08; word-spacing:0.06em; }
+  h1 em { font-style:normal; color:var(--all); }
+  p.sub { color:var(--muted); font-size:16px; margin-top:-14px; }
+
+  .cta { display:inline-flex; align-items:center; gap:12px; background:var(--all); color:#141413;
+         font-family:"Clash", system-ui, sans-serif; font-weight:650; font-size:20px; text-decoration:none;
+         padding:16px 26px 16px 22px; border-radius:999px; box-shadow:0 0 0 0 rgba(224,160,80,0.5); animation:pulse 2.6s ease-out infinite; }
+  .cta svg { width:24px; height:24px; fill:#141413; transition:transform 0.5s ease; }
+  .cta:hover svg, .cta:active svg { transform:rotate(72deg) scale(1.1); }
+  .cta:focus-visible { outline:3px solid var(--text); outline-offset:4px; }
+  @keyframes pulse { 70%, 100% { box-shadow:0 0 0 18px rgba(224,160,80,0); } }
+
+  .note { color:var(--muted); font-size:13px; line-height:1.45; }
+  .note a { color:var(--muted); }
+
+  @media (max-height:600px) { main { gap:18px; } .logo { width:200px; } p.sub { margin-top:-8px; } }
+  @media (prefers-reduced-motion:reduce) { .bg svg, .cta { animation:none; } }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <svg viewBox="0 0 24 24" style="--s:120px;--c:var(--film);--x:-30px;--y:8%;--d:60s"><use href="#star"/></svg>
+  <svg viewBox="0 0 24 24" style="--s:70px;--c:var(--serie);--x:78%;--y:14%;--d:45s"><use href="#star"/></svg>
+  <svg viewBox="0 0 24 24" style="--s:90px;--c:var(--game);--x:70%;--y:78%;--d:70s"><use href="#star"/></svg>
+  <svg viewBox="0 0 24 24" style="--s:56px;--c:var(--comic);--x:8%;--y:84%;--d:50s"><use href="#star"/></svg>
+</div>
+<svg width="0" height="0" style="position:absolute"><symbol id="star" viewBox="0 0 24 24"><path d="M11.63 18.43L8.55 23.35L1.97 18.62L5.72 14.18L5.54 13.57L0 12.15L2.46 4.46L7.94 6.8L8.43 6.37L7.94 0.58L16.06 0.58L15.57 6.37L16.06 6.8L21.6 4.52L24 12.22L18.34 13.57L18.09 14.18L21.91 18.62L15.26 23.42L12.37 18.43Z"/></symbol></svg>
+
+<main>
+  <span class="kicker">Hai ricevuto un invito</span>
+  <img class="logo" src="assets/rankd.svg" alt="rank★d">
+  <h1>Guardi, giochi, leggi.<br>Tu dai le <em>stelle</em>.</h1>
+  <p class="sub">Il tuo posto è pronto.</p>
+  <a class="cta" href="rankd.apk" download="rankd.apk">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+    Prendi la tua stella
+  </a>
+  <p class="note">Per Android. Se il telefono lo chiede, consenti l'installazione.<br>
+    <a href="privacy.html">Privacy</a> · <a href="termini.html">Termini</a></p>
+</main>
+</body>
+</html>
